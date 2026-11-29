@@ -1250,8 +1250,8 @@ if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListe
  INKS=["#0c0c0c","#2c2c34","#4a2f1a","#14213d","#5c1a1b","#1f3b2d","#efe8d6"],
  FN={classic:['"EB Garamond",Garamond,Georgia,serif',""],elegant:['"Cormorant Garamond",Garamond,Georgia,serif',"500 "],serif:['Georgia,"Times New Roman",serif',""],type:['"Special Elite","Courier New",monospace',""],script:['Caveat,"Segoe Script","Bradley Hand",cursive',"500 "],sans:['system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',""],playfair:['"Playfair Display",Georgia,serif',""],lora:['Lora,Georgia,serif',""],bask:['"Libre Baskerville",Georgia,serif',""],dancing:['"Dancing Script","Segoe Script",cursive',"500 "],courier:['"Courier Prime","Courier New",monospace',""],cinzel:['Cinzel,"Times New Roman",serif',"500 "]},
  SHAPE={book:[1080,1500],square:[1080,1080],story:[1080,1920]},
- CT=[["font","Font","hseg",[["classic","Classic"],["elegant","Elegant"],["serif","Serif"],["playfair","Playfair"],["lora","Lora"],["bask","Baskerville"],["cinzel","Cinzel"],["type","Typewriter"],["courier","Courier"],["script","Script"],["dancing","Dancing"],["sans","Sans"]]],["size","Size","range",28,100],["fmark","Field mark","seg",[["none","None"],["comma","Comma"],["colon","Colon"],["dash","Dash"]]],["align","Align","seg",[["left","Left"],["center","Center"]]],["mt","Top margin","range",8,40],["mb","Bottom margin","range",8,40],["ml","Left margin","range",6,35],["mr","Right margin","range",6,35],["head","Title","seg",[["title","Title"],["caps","Caps"],["italic","Italic"],["off","Off"]]],["ts","Title size","range",18,100],["tpos","Title place","seg",[["center","Center"],["left","Left"]]],["tcol","Title colour","seg",[["ink","Ink"],["#b8860b","Gold"],["#9b2335","Red"],["#1d4e89","Blue"],["#2e6b4f","Green"]]],["ttxt","Heading text","text"],["div","Divider","seg",[["none","None"],["line","Line"],["diamond","Diamond"],["dots","Dots"]]],["frame","Border","seg",[["none","None"],["thin","Thin"],["double","Double"]]],["num","Page no.","seg",[["on","On"],["off","Off"]]],["spine","Spine","seg",[["off","Off"],["on","On"]]],["grain","Texture","range",0,100],["edge","Edges","range",0,100],["shape","Shape","seg",[["book","Book"],["square","Square"],["story","Story"]]]],
- SAMPLE={title:"Love is a slow burn",text:"i have always\nquestioned love\ncan a true\nunconditional love exist\n\ni know it can\nbecause i see the way i love you",f:[]},
+ CT=[["font","Font","hseg",[["classic","Classic"],["elegant","Elegant"],["serif","Serif"],["playfair","Playfair"],["lora","Lora"],["bask","Baskerville"],["cinzel","Cinzel"],["type","Typewriter"],["courier","Courier"],["script","Script"],["dancing","Dancing"],["sans","Sans"]]],["size","Size","range",28,100],["fmark","Field mark","hseg",[["none","None"],["comma","Comma"],["colon","Colon"],["dash","Dash"],["dot","Dot"],["slash","Slash"],["arrow","Arrow"],["brack","[ Brackets ]"],["num","1. Number"],["diamond","Diamond"],["star","Star"],["under","Underline"],["rule","Rule"],["leader","Leader"],["caps","Small caps"],["marker","Marker"],["box","Box"]]],["align","Align","seg",[["left","Left"],["center","Center"]]],["mt","Top margin","range",8,40],["mb","Bottom margin","range",8,40],["ml","Left margin","range",6,35],["mr","Right margin","range",6,35],["head","Title","seg",[["title","Title"],["caps","Caps"],["italic","Italic"],["off","Off"]]],["ts","Title size","range",18,100],["tpos","Title place","seg",[["center","Center"],["left","Left"]]],["tcol","Title colour","seg",[["ink","Ink"],["#b8860b","Gold"],["#9b2335","Red"],["#1d4e89","Blue"],["#2e6b4f","Green"]]],["ttxt","Heading text","text"],["div","Divider","hseg",[["none","None"],["line","Line"],["diamond","Diamond"],["dots","Dots"],["double","Double"],["triple","Triple"],["fade","Fade"],["dashed","Dashed"],["wave","Wave"],["stars","Stars"],["asterism","Asterism"],["chain","Chain"],["orn","Ornament"]]],["frame","Border","seg",[["none","None"],["thin","Thin"],["double","Double"]]],["num","Page no.","seg",[["on","On"],["off","Off"]]],["spine","Spine","seg",[["off","Off"],["on","On"]]],["grain","Texture","range",0,100],["edge","Edges","range",0,100],["shape","Shape","seg",[["book","Book"],["square","Square"],["story","Story"]]]],
+ SAMPLE={title:"Love is a slow burn",text:"i have always\nquestioned love\ncan a true\nunconditional love exist\n\ni know it can\nbecause i see the way i love you",f:[["Why I saved it","Because it says what I could not."]]},
  cfg=()=>({...PGD,...S.pg}),
  pset=o=>{S.pg={...cfg(),...o};save();pvq()},
  fonts=async c=>{const f=(FN[c.font]||FN.classic)[0].split(",")[0];try{await Promise.all([document.fonts.load("40px "+f),document.fonts.load("italic 40px "+f)])}catch{}};
@@ -1278,16 +1278,47 @@ if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListe
   const one=L.length===1,b0=Math.max(one?W*.115+sh:W*.092+sh,z*.9+W*.03),last=one?b0:b0+z*1.15,dv=Math.max(M.T-W*.055,last+z*.3+W*.03);
   if(ls)x.letterSpacing="0px";
   return{L,z,b0,dv,it,fw,fam,ls,caps}}
- function layout(a,c,x,W,H){const FS=+c.size,LH=FS*1.5,M=mg(c,W,H),cw=M.cw,T=M.T,room=H-M.b-T,[fam,fw]=FN[c.font]||FN.classic,pg=[],fm=k=>/[.,:;!?—-]$/.test(k)?"":({comma:",",colon:":",dash:" —",none:""}[c.fmark]??",");
+ function layout(a,c,x,W,H){const FS=+c.size,LH=FS*1.5,M=mg(c,W,H),cw=M.cw,T=M.T,room=H-M.b-T,[fam,fw]=FN[c.font]||FN.classic,pg=[],fm=k=>/[.,:;!?—-]$/.test(k)||["arrow","under","rule","leader","caps","marker","box","diamond","star"].includes(c.fmark)?"":({comma:",",colon:":",dash:" —",none:"",dot:" ·",slash:" /",brack:"",num:""}[c.fmark]??",");
   a.forEach(i=>{
    const Ti=c.head==="off"?T:tl(x,c,W,M,T-Math.max(W*.22,H*.15),((c.ttxt||"").trim())||ttl(i)).dv+W*.055,room=H-M.b-Ti;
-   const ps=[];if(i.text)ps.push([i.text,0]);(i.f||[]).forEach(([k,t])=>{if(t){if(ps.length)ps.push(["",0]);ps.push([k+fm(k),1],[t,0])}});if(!ps.length&&i.url)ps.push([src(i.url),0]);
-   const ls=[];ps.forEach(([t,it])=>{x.font=(it?"italic ":"")+fw+FS+"px "+fam;t.split("\n").forEach(l=>{if(!l.trim()){ls.push({t:"",h:LH*.6});return}let c2="";l.split(/\s+/).forEach(w=>{const n=c2?c2+" "+w:w;if(c2&&x.measureText(n).width>cw){ls.push({t:c2,it,h:LH});c2=w}else c2=n});ls.push({t:c2,it,h:LH})})});
+   const ps=[];let fn=0;const lab=k=>c.fmark==="brack"?"[ "+k+" ]":c.fmark==="num"?(++fn)+". "+k:k+fm(k);if(i.text)ps.push([i.text,0]);(i.f||[]).forEach(([k,t])=>{if(t){if(ps.length)ps.push(["",0]);ps.push([lab(k),1,1],[t,0])}});if(!ps.length&&i.url)ps.push([src(i.url),0]);
+   const ls=[];ps.forEach(([t,it,lb])=>{x.font=(it?"italic ":"")+fw+FS+"px "+fam;t.split("\n").forEach(l=>{if(!l.trim()){ls.push({t:"",h:LH*.6});return}let c2="";l.split(/\s+/).forEach(w=>{const n=c2?c2+" "+w:w;if(c2&&x.measureText(n).width>cw){ls.push({t:c2,it,lb,h:LH});c2=w}else c2=n});ls.push({t:c2,it,lb,h:LH})})});
    const first=pg.length;let cur=[],y=0;const flush=()=>{pg.push({h:ttl(i),l:cur,y,o:0,T:Ti});cur=[];y=0};
    ls.forEach(l=>{if(y+l.h>room&&cur.length)flush();if(l.t||cur.length){cur.push(l);y+=l.h}});
    if(cur.length||!ls.length)flush();
    if(pg.length-first===1&&pg[first].y<room*.4)pg[first].o=room*.2});
   return pg}
+ function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+ const MARKS=["arrow","under","rule","leader","caps","marker","box","diamond","star"];
+ function mark(x,c,l,bx,y,ctr,FS,fw,fam,M){
+  const m=c.fmark,sp="letterSpacing"in x;let t=l.t;
+  if(m==="caps"){t=t.toUpperCase();x.font=fw+(FS*.74)+"px "+fam;if(sp)x.letterSpacing=(FS*.14)+"px"}else x.font=(l.it?"italic ":"")+fw+FS+"px "+fam;
+  const w=x.measureText(t).width,s=FS*.22,g=FS*.5,pre=(m==="diamond"||m==="star")?s*2.6+g:0,post=m==="arrow"?FS*.5+FS*.9:0,tot=pre+w+post,x0=ctr?bx-tot/2:bx,tx=x0+pre,cy=y-FS*.3,al=x.textAlign;
+  x.textAlign="left";
+  if(m==="marker"){x.save();x.globalAlpha=.14;x.fillRect(x0-FS*.25,y-FS*.86,w+FS*.5,FS*1.08);x.restore()}
+  if(m==="box"){x.save();x.globalAlpha=.85;x.lineWidth=Math.max(1.4,FS*.04);rr(x,x0-FS*.3,y-FS*.86,w+FS*.6,FS*1.12,FS*.34);x.stroke();x.restore()}
+  x.fillText(t,tx,y);if(sp)x.letterSpacing="0px";
+  x.save();x.lineWidth=Math.max(1.6,FS*.045);
+  if(m==="under"){x.globalAlpha=.8;x.beginPath();x.moveTo(tx,y+FS*.16);x.lineTo(tx+w,y+FS*.16);x.stroke()}
+  if(m==="rule"||m==="leader"){x.globalAlpha=m==="rule"?.55:.75;if(m==="leader"){x.setLineDash([1,FS*.24]);x.lineCap="round";x.lineWidth=Math.max(2,FS*.07)}
+   const L=M.l,R=M.l+M.cw,yy=y-FS*.28;x.beginPath();if(ctr){x.moveTo(L,yy);x.lineTo(tx-g,yy)}x.moveTo(tx+w+g,yy);x.lineTo(R,yy);x.stroke()}
+  if(m==="diamond"){x.beginPath();x.moveTo(x0+s*1.3,cy-s*1.3);x.lineTo(x0+s*2.6,cy);x.lineTo(x0+s*1.3,cy+s*1.3);x.lineTo(x0,cy);x.closePath();x.fill()}
+  if(m==="star"){const cx=x0+s*1.3,q=[[0,-1.5],[.4,-.4],[1.5,0],[.4,.4],[0,1.5],[-.4,.4],[-1.5,0],[-.4,-.4]];x.beginPath();q.forEach(([a,b],i)=>i?x.lineTo(cx+a*s*.9,cy+b*s*.9):x.moveTo(cx+a*s*.9,cy+b*s*.9));x.closePath();x.fill()}
+  if(m==="arrow"){const ax=tx+w+FS*.5,ay=cy+FS*.02,e=ax+FS*.9;x.beginPath();x.moveTo(ax,ay);x.lineTo(e,ay);x.moveTo(e-FS*.22,ay-FS*.2);x.lineTo(e,ay);x.lineTo(e-FS*.22,ay+FS*.2);x.stroke()}
+  x.restore();x.textAlign=al}
+ const DIVS=["double","triple","fade","dashed","wave","stars","asterism","chain","orn"];
+ function spark(x,cx,cy,r){const q=[[0,-1],[.28,-.28],[1,0],[.28,.28],[0,1],[-.28,.28],[-1,0],[-.28,-.28]];x.beginPath();q.forEach(([a,b],i)=>i?x.lineTo(cx+a*r,cy+b*r):x.moveTo(cx+a*r,cy+b*r));x.closePath();x.fill()}
+ function dia(x,cx,cy,r){x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r,cy);x.lineTo(cx,cy+r);x.lineTo(cx-r,cy);x.closePath();x.fill()}
+ function divider(x,c,W,y){const m=c.div,cx=W/2;x.lineCap="round";x.lineJoin="round";
+  if(m==="double"){x.beginPath();[-5,5].forEach(d=>{x.moveTo(W*.4,y+d);x.lineTo(W*.6,y+d)});x.stroke()}
+  if(m==="triple"){x.beginPath();[[.4,-9],[.44,0],[.47,9]].forEach(([a,d])=>{x.moveTo(W*a,y+d);x.lineTo(W*(1-a),y+d)});x.stroke()}
+  if(m==="fade"){const g=x.createLinearGradient(W*.3,0,W*.7,0);g.addColorStop(0,c.ink+"00");g.addColorStop(.5,c.ink);g.addColorStop(1,c.ink+"00");x.strokeStyle=g;x.lineWidth=2.2;x.beginPath();x.moveTo(W*.3,y);x.lineTo(W*.7,y);x.stroke();x.strokeStyle=c.ink}
+  if(m==="dashed"){x.setLineDash([16,12]);x.beginPath();x.moveTo(W*.37,y);x.lineTo(W*.63,y);x.stroke();x.setLineDash([])}
+  if(m==="wave"){x.beginPath();for(let i=0;i<=W*.24;i+=3){const X=W*.38+i,Y=y+Math.sin(i/W*62)*6;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke()}
+  if(m==="stars"){spark(x,cx,y,13);spark(x,cx-40,y,7);spark(x,cx+40,y,7)}
+  if(m==="asterism"){spark(x,cx,y-10,9);spark(x,cx-12,y+9,9);spark(x,cx+12,y+9,9)}
+  if(m==="chain"){x.beginPath();x.moveTo(W*.4+8,y);x.lineTo(cx-16,y);x.moveTo(cx+16,y);x.lineTo(W*.6-8,y);x.stroke();x.beginPath();x.arc(cx,y,4.5,0,6.283);x.fill();dia(x,W*.4,y,6);dia(x,W*.6,y,6)}
+  if(m==="orn"){x.lineWidth=1.7;[-1,1].forEach(s=>{x.beginPath();x.moveTo(cx+s*17,y);x.bezierCurveTo(cx+s*46,y-13,cx+s*74,y+13,cx+s*108,y);x.stroke();x.beginPath();x.arc(cx+s*114,y,3.2,0,6.283);x.fill()});dia(x,cx,y,8)}}
  function drawPage(x,c,W,H,k,p,n){
   x.setTransform(1,0,0,1,0,0);x.shadowBlur=0;x.globalAlpha=1;x.drawImage(paper(c,W,H,k),0,0);x.setTransform(k,0,0,k,0,0);
   const [fam,fw]=FN[c.font]||FN.classic,FS=+c.size,M=mg(c,W,H),T=M.T,sh=T-Math.max(W*.22,H*.15),ctr=c.align==="center",ls="letterSpacing"in x;
@@ -1305,10 +1336,11 @@ if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListe
    if(c.div==="line"){x.moveTo(W*.44,y);x.lineTo(W*.56,y);x.stroke()}
    else if(c.div==="diamond"){x.moveTo(W*.4,y);x.lineTo(W*.47,y);x.moveTo(W*.53,y);x.lineTo(W*.6,y);x.stroke();x.beginPath();x.moveTo(W/2,y-8);x.lineTo(W/2+8,y);x.lineTo(W/2,y+8);x.lineTo(W/2-8,y);x.closePath();x.fill()}
    else if(c.div==="dots")[-1,0,1].forEach(d=>{x.beginPath();x.arc(W/2+d*22,y,3.5,0,6.283);x.fill()});
+   if(DIVS.includes(c.div))divider(x,c,W,y);
    x.restore();x.fillStyle=x.strokeStyle=c.ink;x.textAlign="center";
    x.globalAlpha=1}
   x.textAlign=ctr?"center":"left";let y=(p.T||T)+p.o+FS;const bx=ctr?M.cx:M.l;
-  p.l.forEach(l=>{if(l.t){x.font=(l.it?"italic ":"")+fw+FS+"px "+fam;x.fillText(l.t,bx,y)}y+=l.h});
+  p.l.forEach(l=>{if(l.t){x.font=(l.it?"italic ":"")+fw+FS+"px "+fam;if(l.lb&&MARKS.includes(c.fmark))mark(x,c,l,bx,y,ctr,FS,fw,fam,M);else x.fillText(l.t,bx,y)}y+=l.h});
   if(c.num==="on"){x.globalAlpha=.75;x.textAlign="center";x.font=fw+"26px "+fam;x.fillText(String(n),W/2,H-M.b*.4);x.globalAlpha=1}}
  async function pages(a){const c=cfg(),[W,H]=SHAPE[c.shape]||SHAPE.book;await fonts(c);
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d"),pg=layout(a,c,x,W,H),out=[];
