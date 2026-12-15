@@ -545,7 +545,7 @@ body[data-vw=grid] :where(.list) .r,body[data-vw=grid] :where(.list) .r.o{box-sh
   <div class="pvc" id="pvc"><span id="pvi"></span><div class="m"><input id="ti" maxlength="120" placeholder="Title" aria-label="Title" autocomplete="off"><input id="lk" placeholder="Paste a link (optional)" aria-label="Link" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false"></div><button class="pb" id="ps" type="button" aria-label="Paste from clipboard"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9.5 5V4a1 1 0 011-1h3a1 1 0 011 1v1"/></svg></button></div>
 
   <span class="lbl">Icon</span>
-  <button type="button" class="ir" id="emt" aria-expanded="false"><span class="ie" id="emc"></span><b id="emn">Automatic</b><i>Change</i></button>
+  <div class="irw"><button type="button" class="ir" id="emt" aria-expanded="false"><span class="ie" id="emc"></span><b id="emn">Automatic</b><i>Change</i></button><button type="button" class="ir irr" id="emr" aria-label="Random icon" title="Random icon"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg></button></div>
   <div class="sg" id="emg" hidden></div>
 
   <span class="lbl">Details</span>
@@ -582,13 +582,13 @@ window.CSMAP={window:"tint",split:"tint",dash:"line",dbl:"line",raised:"tint",gr
 window.EMAP={bar:"off",glow:"neon",none:"off",top:"off",right:"off",bottom:"under",fade:"under",spine:"off",corner:"cornl",wash:"off",notch:"off",ticket:"off",stripe:"off",thread:"off",aura:"neon"};
 const OK=(m,b)=>new Promise(r=>{let d=document.getElementById("okd");if(!d){d=document.createElement("dialog");d.id="okd";document.body.appendChild(d)}d.innerHTML='<div class="okm"></div><div class="row"><button class="btn" type="button" data-r="0">Cancel</button><button class="btn d" type="button" data-r="1"></button></div>';d.querySelector(".okm").textContent=m;d.querySelector('[data-r="1"]').textContent=b||"OK";const f=v=>{d.onclick=d.oncancel=null;if(d.open)d.close();r(v)};d.onclick=e=>{const t=e.target.closest("[data-r]");if(t)f(t.dataset.r==="1");else if(e.target===d)f(false)};d.oncancel=e=>{e.preventDefault();f(false)};d.showModal()});
 const $=s=>document.querySelector(s),K="little_saved_v1",KS="little_saved_set",esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const DEF={fcl:"field",fnm:"show",tst:"label",group:"flat",cs:"tint",cm:"none",cchip:"color",cnt:"show",isz:48,ish:"rounded",itn:"orig",irg:"none",ishd:"soft",tsz:100,bsz:17,tw:"bold",tl:2,ssub:"show",bg:"plain",bgs:60,ent:"none",edge:"off",hap:"on",ca:"#7b6cf6",bgc:"",pal:"Indigo",theme:"auto",dark:"soft",mix:"solid",cAc:"#7b6cf6",wall:"dots",wallO:55,width:"normal",dens:"normal",gap:12,top:"solid",fab:"right",sort:"new",exp:0,tile:54,shape:"rounded",rad:14,sm:"ribbon",sm2:1,tone:"orig",shadow:"soft",ring:"none",cstyle:"both",cshadow:"soft",ff:"sys",hf:"same",ts:100,lines:2,wt:700,sub:"show",tcol:"auto",tc:"#ffffff",enter:"rise",spd:100,rm:"follow",tabs:"pills",counts:"show",tsize:"medium",ah:"on",hs:"brand",vw:"list",wp:"none",fxk:"none",wpo:70,fxd:50,glass:"on",c2:"",dbgc:"",fav:[]};
+const DEF={fcl:"field",fnm:"show",tst:"label",group:"flat",cs:"layers",cm:"none",cchip:"color",cnt:"show",isz:48,ish:"rounded",itn:"orig",irg:"none",ishd:"soft",tsz:100,bsz:17,tw:"bold",tl:2,ssub:"show",bg:"plain",bgs:60,ent:"none",edge:"off",hap:"on",ca:"#7b6cf6",bgc:"",pal:"Indigo",theme:"auto",dark:"soft",mix:"solid",cAc:"#7b6cf6",wall:"dots",wallO:55,width:"normal",dens:"normal",gap:12,top:"solid",fab:"right",sort:"new",exp:0,tile:54,shape:"rounded",rad:14,sm:"ribbon",sm2:1,tone:"orig",shadow:"soft",ring:"none",cstyle:"both",cshadow:"soft",ff:"sys",hf:"same",ts:100,lines:2,wt:700,sub:"show",tcol:"auto",tc:"#ffffff",enter:"rise",spd:100,rm:"follow",tabs:"pills",counts:"show",tsize:"medium",ah:"on",hs:"brand",vw:"list",wp:"none",fxk:"none",wpo:70,fxd:50,glass:"on",c2:"",dbgc:"",fav:[]};
 const DEFS=JSON.parse(JSON.stringify(DEF));
 let D=[],S={...DEF,hd:[],cc:{},co:[]},anim=true,at;
 try{D=JSON.parse(localStorage[K]||"[]");{const raw=localStorage[KS];if(raw)Object.assign(S,JSON.parse(raw));else Object.assign(S,{v6:1,v7:1,v8:1,v44:1})}}catch{}
 if(!Array.isArray(D))D=[];D=D.filter(x=>x&&typeof x==="object"&&x.id);
 
-if(S.edge==="pill")S.edge="off";if(!S.nr){S.nr=1;if(S.edge==="ring")S.edge="comet"}if(S.cm==="both"||S.cm==="stripe")S.cm="pill";if(S.bg==="glow"||S.bg==="wash")S.bg="dots";if(S.ff==="rounded")S.ff="round";if(!S.v34){S.v34=1;S.vw="list"}
+if(S.edge==="pill")S.edge="off";if(!S.nr){S.nr=1;if(S.edge==="ring")S.edge="comet"}if(S.cm==="both"||S.cm==="stripe")S.cm="pill";if(S.bg==="glow"||S.bg==="wash")S.bg="dots";if(S.ff==="rounded")S.ff="round";if(!S.v34){S.v34=1;S.vw="list"}if(!S.lay1){S.lay1=1;S.cs="layers"}if(!S.nt1){S.nt1=1;if(S.tst==="plain"||S.tst==="smart")S.tst="bold"}
 let f="all",tf="all",q="",edit=null,mode="auto",FL=[],pend=null,pcat="",st,tt;const flip=new Set();let selM=false,sel=new Set();
 const save=()=>{clearTimeout(st);st=setTimeout(()=>{try{localStorage[K]=JSON.stringify(D.map(({busy,...r})=>r));localStorage[KS]=JSON.stringify(S)}catch{toast("Storage is full. Export a backup.")}window.sbPush&&window.sbPush()},120)};
 const toast=m=>{const t=$("#t");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)};
@@ -685,7 +685,7 @@ const ttH=i=>{const m=S.tst||"smart";let raw=ttl(i);if(m==="smart"||m==="tidy")r
 const CV='<svg class="cv" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>';
 const agoX=t=>{const d=(Date.now()-t)/864e5;return d<1?hrs(t):d<2?"yesterday":d<30?Math.floor(d)+" days ago":new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short"})};
 function row(i,n){const o=isO(i.id)&&!selM,pill=i.cat&&f==="all"&&!(S.group==="cat"&&!q&&tf!=="done")&&false?"":"",sub=[(i.cat||"").replace(/ · /g," "),agoX(i.ts),i.done?"Done":""].filter(Boolean).join(" · ");
- return`<article class="r${i.done?" d":""}${o?" o":""}${i.cat?" hc":""}${selM&&sel.has(i.id)?" sl":""}" style="--i:${n||0};--ic:hsl(${hue(i.url?host(i.url):i.type)} 70% 56%);--tc:${i.cat?ccol(i.cat):`hsl(${hue(i.url?host(i.url):i.type)} 70% 56%)`};--cc:${i.cat?ccol(i.cat):"var(--ac)"};--cn:${i.cat?onCol(ccol(i.cat)):"var(--on,#fff)"}" data-id="${i.id}" data-bar="${esc(i.url?src(i.url):(TL[i.type]||""))}" data-ty="${i.type}" data-len="${lenB(i)}" data-age="${ageB(i)}"${i.url?' data-u="1"':""}><i class="wb" aria-hidden="true"><u>${esc(i.url?src(i.url):(TL[i.type]||""))}</u><em>${ago(i.ts)}</em></i><div class="h" data-a="tog">${selM?`<span class="ck${sel.has(i.id)?" on":""}"></span>`:""}${tile(i)}<div class="m"><b>${i.pin?"★ ":""}<span class="tt">${ttH(i)}</span></b><small>${pill}${sub.split(" · ").filter(Boolean).map(t=>`<span class="${t===agoX(i.ts)?"dt a"+(d=>d<1?0:d<2?1:d<7?2:3)((Date.now()-i.ts)/864e5):t==="Done"?"dn":"tg"}">${esc(t)}</span>`).join("")}</small></div>${CV}</div>${o?body(i):""}</article>`}
+ return`<article class="r${i.done?" d":""}${o?" o":""}${i.cat?" hc":""}${selM&&sel.has(i.id)?" sl":""}" style="--i:${n||0};--ic:hsl(${hue(i.url?host(i.url):i.type)} 70% 56%);--tc:${i.cat?ccol(i.cat):`hsl(${hue(i.url?host(i.url):i.type)} 70% 56%)`};--cc:${i.cat?ccol(i.cat):"var(--ac)"};--cn:${i.cat?onCol(ccol(i.cat)):"var(--on,#fff)"}" data-id="${i.id}" data-bar="${esc(i.url?src(i.url):(TL[i.type]||""))}" data-ty="${i.type}" data-len="${lenB(i)}" data-age="${ageB(i)}"${i.url?' data-u="1"':""}><i class="wb" aria-hidden="true"><u>${esc(i.url?src(i.url):(TL[i.type]||""))}</u><em>${ago(i.ts)}</em></i><div class="h" data-a="tog">${selM?`<span class="ck${sel.has(i.id)?" on":""}"></span>`:""}${tile(i)}<div class="m"><b><span class="bt">${i.pin?"★ ":""}<span class="tt">${ttH(i)}</span> <small class="inl">${pill}${sub.split(" · ").filter(Boolean).map(t=>`<span class="${t===agoX(i.ts)?"dt a"+(d=>d<1?0:d<2?1:d<7?2:3)((Date.now()-i.ts)/864e5):t==="Done"?"dn":"tg"}">${esc(t)}</span>`).join("")}</small></span></b></div>${CV}</div>${o?body(i):""}</article>`}
 const TYP=[["all","All"],["link","Articles"],["yt","Videos"],["x","X posts"],["ig","Instagram"],["note","Notes"],["word","Words"],["done","Done"]];
 const tm=(i,k)=>k==="all"||(k==="done"?i.done:i.type===k);
 function list(){const s=q.toLowerCase(),ci=S.sort==="manual"?(a,b)=>(a.o??-a.ts)-(b.o??-b.ts):S.sort==="az"?(a,b)=>a.title.localeCompare(b.title):S.sort==="old"?(a,b)=>a.ts-b.ts:(a,b)=>b.ts-a.ts;
@@ -760,7 +760,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener("input",e=>{if(e.target.id!=="emi")return;const v=e.target.value.trim();let g=v;try{g=[...new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(v)][0]?.segment||""}catch{g=Array.from(v)[0]||""}EMJ=g;document.querySelectorAll("#emg .chip.on").forEach(c=>c.classList.remove("on"));hint()});
 function hint(){const lk=$("#lk").value.trim(),u=(lk.match(/https?:\/\/[^\s]+/)||[""])[0],c=$("#ct").value.trim(),ti=$("#ti").value.trim(),ty=mode==="word"?"word":(u&&mode!=="note")?kind(clean(u)):"note",cu=u?clean(u):"";
  $("#pvi").innerHTML=tile({type:ty,url:cu,title:ti||"?",em:EMJ});$("#ti").placeholder=ty==="word"?"The word":cu?"Title (auto from link)":"Title";$("#sv").textContent="Save"}
-$("#emt").onclick=()=>{const g=$("#emg");g.hidden=!g.hidden;$("#emt").setAttribute("aria-expanded",String(!g.hidden))};
+const RND=["📝","📌","⭐","💡","🔥","❤️","🎯","📚","🎬","🎵","🛒","💰","✈️","🍔","🏠","💼","🎓","🧠","🔗","📷","🎮","⚽","🌟","✅","🚀","🎨","☕","🌿","🌈","🎁","🔑","🧩","🪄","🍀","🌙","☀️","🌊","🍿","🎧","📖","🧭","🪴","🏆","💎","🦋","🍓","🎈","🔖","🧪","🛠️"];$("#emr").onclick=()=>{let e;do{e=RND[Math.floor(Math.random()*RND.length)]}while(e===EMJ&&RND.length>1);EMJ=e;emDraw();hint();const b=$("#emr");b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin")};$("#emt").onclick=()=>{const g=$("#emg");g.hidden=!g.hidden;$("#emt").setAttribute("aria-expanded",String(!g.hidden))};
 $("#md").onclick=e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.v)};
 function openD(id,dr){edit=id||null;draft=dr||null;const i=id?D.find(x=>x.id===id):dr;$("#dt").textContent=id?"Edit item":"Save something";setMode(i?((i.type==="word"||(i.cat==="Words"&&!i.url))?"word":i.type==="note"?"note":"auto"):"auto");
  $("#in").value="";$("#lk").value=i?.url||"";$("#ti").value=i&&!i.auto?i.title:"";$("#ct").value=i?i.cat||"":"";FL=(i?.f||[]).map(x=>[x[0],x[1]]);if(!i)FL=[];else if(i.text)FL.unshift([(i.type==="word"||(i.cat==="Words"&&!i.url))?"Meaning":"Note",i.text]);$("#hp").hidden=false;$("#hrow").hidden=true;$("#dl").hidden=!id;newc=0;csDraw();flDraw();$("#more").open=!!(i&&(!i.auto&&i.title));hint();EMJ=i?.em||"";emDraw();$("#emg").hidden=true;$("#emt").setAttribute("aria-expanded","false");hint();$("#dlg").showModal();if(!i)$("#in").focus()}
@@ -799,7 +799,7 @@ $("#list").addEventListener("click",e=>{if(lpd){lpd=0;return}if(selM){const r=e.
   case"menu":e.stopPropagation();menu(id,a);break;
   case"xm":a.classList.toggle("ex");break;
   case"vretry":{if(!a.classList.contains("bad"))break;const v=a.querySelector("video");if(!v)break;a.classList.remove("bad");delete a.dataset.err;v._bl=0;v.dataset.try=0;if(i&&i.meta&&i.meta.vu)v.src=i.meta.vu;v.load();const p=v.play&&v.play();p&&p.catch&&p.catch(()=>{});break}
-  case"play":{const v=a.dataset.v,pwa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(pwa&&/iPad|iPhone|iPod/.test(navigator.userAgent)){window.open("https://www.youtube.com/watch?v="+v,"_blank","noopener");break}const fr=document.createElement("iframe"),og=/^https?:/.test(location.protocol)?"&origin="+encodeURIComponent(location.origin):"";fr.src="https://www.youtube-nocookie.com/embed/"+v+"?autoplay=1&playsinline=1&rel=0&enablejsapi=1"+og;fr.allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write";fr.allowFullscreen=true;fr.referrerPolicy="strict-origin-when-cross-origin";fr.title="Video";fr.addEventListener("load",()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(_){}});a.classList.add("pg");a.replaceChildren(fr);a.removeAttribute("data-a");break}}});
+  case"play":{const v=a.dataset.v,pwa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if((pwa&&/iPad|iPhone|iPod/.test(navigator.userAgent))||!/^https?:/.test(location.protocol)){window.open("https://www.youtube.com/watch?v="+v,"_blank","noopener");break}const fr=document.createElement("iframe"),og=/^https?:/.test(location.protocol)?"&origin="+encodeURIComponent(location.origin):"";fr.src="https://www.youtube-nocookie.com/embed/"+v+"?autoplay=1&playsinline=1&rel=0&enablejsapi=1"+og;fr.allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write";fr.allowFullscreen=true;fr.referrerPolicy="strict-origin-when-cross-origin";fr.title="Video";fr.addEventListener("load",()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(_){}});a.classList.add("pg");a.replaceChildren(fr);a.removeAttribute("data-a");break}}});
 function ytFail(w,code){if(!w||!w.isConnected)return;const v=w.dataset.v,d=document.createElement("div");d.className="yt bad";d.dataset.v=v;d.innerHTML=`<img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt=""><a class="yf" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener noreferrer">This video can’t play inside the app${code?" ("+code+")":""}. Watch on YouTube ↗</a>`;w.replaceWith(d)}
 addEventListener("message",e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d=e.data;if(typeof d==="string"){try{d=JSON.parse(d)}catch(_){return}}if(!d||d.event!=="onError"&&!(d.info&&d.info.errorCode))return;for(const f of document.querySelectorAll(".yt iframe"))if(f.contentWindow===e.source){ytFail(f.parentNode,d.info&&(d.info.errorCode||d.info));break}});
 if(window.visualViewport){const vv=visualViewport,kb=()=>document.documentElement.style.setProperty("--kb",Math.max(0,innerHeight-vv.height-vv.offsetTop)+"px");vv.addEventListener("resize",kb);vv.addEventListener("scroll",kb)}
@@ -1050,11 +1050,10 @@ addEventListener("focus",()=>setTimeout(clip,250));document.addEventListener("vi
   {n:"Kraft Notes",m:"light",p:"Cocoa",bl:"#d9b98a",cs:"paper",tst:"plain",r:6,f:"gaegu",e:"off",ish:"rounded",isz:42,sm:"marker",bg:"kraft",k:"#5a3722",ink:"#3d2414",dens:"normal"}];
 const OO=[["on","On"],["off","Off"]],SP={
   theme:[["tiles"],["tmode","Theme","seg",[["auto","Auto"],["light","Light"],["dark","Dark"],["black","True dark"]]],["ff","Typeface","hseg",[["sys","Sans"],["round","Rounded"],["inter","Inter"],["pop","Poppins"],["outfit","Outfit"],["sora","Sora"],["dm","DM Sans"],["grot","Grotesk"],["manrope","Manrope"],["nunito","Nunito"],["fig","Figtree"],["lex","Lexend"],["brico","Bricolage"],["atk","Atkinson"],["ed","Editorial"],["lora","Lora"],["play","Playfair"],["frau","Fraunces"],["lit","Literata"],["ssf","Source Serif"],["mer","Merriweather"],["mono","Mono"],["jb","JetBrains"],["spm","Space Mono"],["caveat","Handwritten"],["patrick","Patrick Hand"],["typew","Typewriter"],["cprime","Courier Prime"],["aurore","Cursive"],["apple","Homemade"],["nothing","Scrawl"],["shadows","Shadows"],["kalam","Kalam"],["grace","Pen print"],["gaegu","Gaegu"]]],["pal2"],["tsz","Text size","range",85,125],["bg","Backdrop","sel",[["glow","Glow"],["plain","Plain"],["dotgrid","Dots"],["paperdot","Paper dots"],["finedot","Fine dots"],["stipple","Stipple"],["graph","Graph paper"],["ruled","Ruled"],["hatch","Crosshatch"],["linen","Linen"],["kraft","Kraft"],["grid","Grid"],["mesh","Mesh"],["aurora","Aurora"],["stripes","Stripes"],["noise","Grain"],["spot","Spotlight"],["sunrise","Sunrise"]]]],
-  cards:[["hd","Card"],["cs","Card style","cstiles"],["rad","Corners","range",2,30],["edge","Edge","sel",[["off","Off"],["hair","Hairline"],["under","Underglow"],["ring","Prism ring"],["cornl","Corner light"],["neon","Neon"],["beacon","Beacon"],["comet","Comet"]]],["hd","Title"],["tst","Title style","tstiles"],["tl","Title lines","seg",[[1,"1"],[2,"2"],[3,"3"]]],["hd","Icon"],["ish","Icon shape","seg",[["rounded","Round"],["circle","Circle"],["square","Square"]]],["isz","Icon size","range",36,64],["hd","Details"],["cm","Category tag","seg",[["pill","On"],["none","Off"]]],["ssub","Source line","seg",[["show","On"],["hide","Off"]]],["fnm","Field names","seg",[["show","On"],["hide","Off"]]],["fcl","Field colours","seg",[["field","By field"],["one","One colour"]]],["cnt","Counts","seg",[["show","On"],["hide","Off"]]],["hd","Field style"],["sm","Style","smtiles",[["plain","Plain"],["min","Minimal"],["hair","Hairline"],["inl","Inline"],["line","Line"],["dot","Dot"],["both","Line + dot"],["rule","Rule"],["tl","Timeline"],["ribbon","Ribbon"],["marker","Marker"],["quote","Quote"],["boxed","Boxed"],["co","Callout"],["ear","Dog-ear"],["tab","Folder tab"],["frame","Viewfinder"],["fog","Fog"],["paren","Parentheses"],["swoosh","Swoosh"]]]],
+  cards:[["hd","Card"],["cs","Card style","cstiles"],["rad","Corners","range",2,30],["edge","Edge","sel",[["off","Off"],["hair","Hairline"],["under","Underglow"],["ring","Prism ring"],["cornl","Corner light"],["neon","Neon"],["beacon","Beacon"],["comet","Comet"]]],["hd","Title"],["tst","Title style","tstiles"],["tl","Title lines","seg",[[1,"1"],[2,"2"],[3,"3"]]],["hd","Icon"],["ish","Icon shape","seg",[["rounded","Round"],["circle","Circle"],["square","Square"]]],["isz","Icon size","range",36,64],["hd","Details"],["cm","Category tag","seg",[["pill","On"],["none","Off"]]],["ssub","Source line","seg",[["show","On"],["hide","Off"]]],["fnm","Field names","seg",[["show","On"],["hide","Off"]]],["fcl","Field colours","seg",[["field","By field"],["one","One colour"]]],["cnt","Counts","seg",[["show","On"],["hide","Off"]]],["hd","Field style"],["sm","Style","smtiles",[["none","No label"],["plain","Plain"],["min","Minimal"],["hair","Hairline"],["inl","Inline"],["line","Line"],["dot","Dot"],["both","Line + dot"],["rule","Rule"],["tl","Timeline"],["ribbon","Ribbon"],["marker","Marker"],["quote","Quote"],["boxed","Boxed"],["co","Callout"],["ear","Dog-ear"],["tab","Folder tab"],["frame","Viewfinder"],["fog","Fog"],["paren","Parentheses"],["swoosh","Swoosh"]]]],
   layout:[["vw","Items","seg",[["list","List"],["grid","Grid"]]],["group","Sections","seg",[["cat","Grouped"],["flat","One list"]]],["exp","Cards","seg",[[0,"Closed"],[1,"Open"]]],["sort","Sort","sel",[["new","Newest"],["old","Oldest"],["az","A–Z"],["manual","Manual"]]],["dens","Density","seg",[["tight","Compact"],["normal","Cozy"],["airy","Roomy"]]],["width","Width","seg",[["narrow","Narrow"],["normal","Normal"],["wide","Wide"]]],["hs","Header","seg",[["brand","Title"],["compact","Minimal"],["search","Search"]]],["ah","Auto-hide","seg",OO],["hg","Header glow","seg",OO],["clip","Clipboard","seg",[["auto","Save"],["ask","Ask"],["off","Off"]]]]};
- const CSV=[["tint","Tint"],["line","Outline"],["lift","Lift"],["list","List"],["sketch","Sketch"],["bubble","Message"],["chat","Chat"],["neon","Neon"],["neumorph","Emboss"],["gradient","Aurora"],["bookmark","Bookmark"],["paper","Notebook"],["hand","Handwritten"]];
- const TSV=[["plain","Plain","Weekend ideas"],["bold","Bold","Weekend ideas"],["poster","Poster","Fear"],["smart","Smart",'<span class="th">Top <mark class="kw">10</mark> tools</span><span class="tl">Medium</span>'],
-  ["hilite","Highlighter","Weekend ideas"],["label","Label","Weekend ideas"],["banner","Banner","Weekend ideas"],["sticker","Sticker","Weekend ideas"],["extrude","Extrude","Weekend ideas"],["foil","Foil","Weekend ideas"],["outline","Outline","Weekend ideas"]];
+ const CSV=[["layers","Layers"],["tint","Tint"],["line","Outline"],["lift","Lift"],["list","List"],["sketch","Sketch"],["bubble","Message"],["chat","Chat"],["neon","Neon"],["neumorph","Emboss"],["gradient","Aurora"],["bookmark","Bookmark"],["paper","Notebook"],["hand","Handwritten"]];
+ const TSV=[["bold","Bold","Weekend ideas"],["poster","Poster","Fear"],["hilite","Highlighter","Weekend ideas"],["label","Label","Weekend ideas"],["banner","Banner","Weekend ideas"],["sticker","Sticker","Weekend ideas"],["extrude","Extrude","Weekend ideas"],["foil","Foil","Weekend ideas"],["outline","Outline","Weekend ideas"]];
  const tsTiles=()=>{const c=cats()[0],col=c?ccol(c[0]):"var(--ac)";return`<div class="f w2"><label>Style</label><div class="tst" role="radiogroup" aria-label="Title style">${TSV.map(([v,l,h])=>`<button type="button" role="radio" aria-checked="false" data-tstv="${v}"><div class="tsp" data-tst="${v}" style="--cc:${col};--cn:${onCol(col)}" aria-hidden="true"><div class="m"><b><span class="tt">${h}</span></b></div></div><span>${l}</span></button>`).join("")}</div></div>`};
  const csTiles=()=>{const c=cats()[0],col=c?ccol(c[0]):"var(--ac)";return`<div class="f w2"><label>Style</label><div class="cst" role="radiogroup" aria-label="Card style">${CSV.map(([v,l])=>`<button type="button" role="radio" aria-checked="false" data-csv="${v}"><div class="csp" data-cs="${v}" aria-hidden="true"><article class="r rp" style="--cc:${col}" data-bar=""><i class="wb"><u>example.com</u><em>now</em></i><div class="h"><span class="ic" style="background:var(--cc);color:#fff">A</span><div class="m"><b>Article</b><small><span class="tg">reading</span></small></div></div></article></div><span>${l}</span></button>`).join("")}</div></div>`};
  const smTiles=o=>{const c=cats()[0],col=c?ccol(c[0]):"var(--ac)";return`<div class="f w2"><label>Style</label><div class="smt" role="radiogroup" aria-label="Note section style">${o.map(([v,l])=>`<button type="button" role="radio" aria-checked="false" data-smv="${v}"><div class="smp" data-sm="${v}" aria-hidden="true" style="--cc:${col};--c:${col}"><div class="psc" data-k="note" style="--c:${col}"><div class="plb"><i style="--c:${col}"></i>Note</div><p>Worth keeping for later</p></div></div><span>${l}</span></button>`).join("")}</div></div>`};
@@ -2553,5 +2552,511 @@ body[data-cs=hand] .r:where(:not(.rp)) :is(.bd p,.sc p),.csp[data-cs=hand] .rp :
 #sdlg .fnmh{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:8px 10px;border:1px dashed var(--bd);border-radius:12px;color:var(--mu);font:12.5px/1.35 var(--ff,system-ui)}
 #sdlg .fnmh span{flex:1}
 #sdlg .fnmh button{flex:none;height:30px;padding:0 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:700 12px var(--ff,system-ui)}
+
+/* ===== Layers: stacked overlapping cards (Aurora lockscreen look) ===== */
+body[data-cs=layers]:not([data-vw=grid]){--ov:30px;--cr:48px}
+body[data-cs=layers]:not([data-vw=grid]) .list{padding-top:14px}
+body[data-cs=layers] .top{z-index:1000}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)):first-child{margin-top:0;padding-top:0;border-radius:0 0 0 var(--cr)}
+body[data-cs=layers]:not([data-vw=grid]) .cg{position:relative;z-index:900;margin-top:20px;margin-bottom:14px}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)):nth-child(5n+1){--lc:#1f3b57;--li:#f2eadc}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)):nth-child(5n+2){--lc:#eadfcd;--li:#1c1a16}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)):nth-child(5n+3){--lc:#6f8b78;--li:#10190f}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)):nth-child(5n+4){--lc:#6d2c3c;--li:#f6e9e4}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)):nth-child(5n+5){--lc:#8d8d88;--li:#17171a}
+
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)){position:relative;margin:calc(var(--ov)*-1) -14px 0;padding:var(--ov) 0 0;background:linear-gradient(160deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.07) 38%,rgba(255,255,255,0) 55%,rgba(0,0,0,.12) 100%),var(--lc);color:var(--li);
+ border:0;border-radius:0 0 0 var(--cr);box-shadow:0 20px 22px -16px rgba(0,0,0,.55);
+ content-visibility:visible;contain:none;overflow:visible;outline:0}
+body[data-cs=layers]:not([data-vw=grid]) .cg+.r:where(:not(.rp)){margin-top:0;padding-top:0;border-radius:0 0 0 var(--cr)}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp))::before,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp))::after{display:none!important}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .wb{display:none!important}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .h{padding:calc(var(--gap,12px)*.9) 22px calc(var(--gap,12px)*.9 + 8px) 26px}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .bd{margin:0 22px 0 26px;padding:2px 0 38px}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .m b,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .m b .tt,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .m b .th{color:var(--li)!important;-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;
+ background:none!important;text-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important;
+ line-height:1.3}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .m small,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .m small *{color:var(--li)!important;-webkit-text-fill-color:currentColor!important;opacity:.68;background:none!important}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .cp{color:var(--li)!important}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .ic{background:color-mix(in srgb,var(--li) 14%,transparent)!important;border:0!important;border-radius:16px;color:var(--li)!important;box-shadow:none!important}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .ic.f{background:#fff!important}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .sc{border-left-color:color-mix(in srgb,var(--li) 45%,transparent)}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .sc a,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .bd a{color:var(--li)}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .lb,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .pl,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .bd p,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .bd small{color:var(--li)}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .lb,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .pl{opacity:.7;border-color:color-mix(in srgb,var(--li) 40%,transparent)}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .ck{border-color:var(--li)}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)).sl{box-shadow:inset 0 0 0 3px var(--li),0 20px 22px -16px rgba(0,0,0,.55)}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)).d{opacity:.72;filter:saturate(.55)}
+.csp[data-cs=layers] .rp{background:#1f3b57;color:#f2eadc;border:0;border-radius:0 0 0 calc(22*var(--u,1px));box-shadow:0 calc(8*var(--u,1px)) calc(10*var(--u,1px)) calc(-8*var(--u,1px)) rgba(0,0,0,.5);margin-inline:0}
+.csp[data-cs=layers] .rp .wb{display:none}
+.csp[data-cs=layers] .rp .m b,.csp[data-cs=layers] .rp .m small,.csp[data-cs=layers] .rp .m small *{color:#f2eadc!important}
+.csp[data-cs=layers] .rp .ic{background:rgba(255,255,255,.15)!important;border:0!important;color:#f2eadc!important}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(1){z-index:401}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(2){z-index:400}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(3){z-index:399}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(4){z-index:398}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(5){z-index:397}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(6){z-index:396}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(7){z-index:395}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(8){z-index:394}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(9){z-index:393}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(10){z-index:392}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(11){z-index:391}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(12){z-index:390}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(13){z-index:389}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(14){z-index:388}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(15){z-index:387}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(16){z-index:386}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(17){z-index:385}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(18){z-index:384}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(19){z-index:383}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(20){z-index:382}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(21){z-index:381}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(22){z-index:380}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(23){z-index:379}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(24){z-index:378}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(25){z-index:377}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(26){z-index:376}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(27){z-index:375}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(28){z-index:374}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(29){z-index:373}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(30){z-index:372}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(31){z-index:371}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(32){z-index:370}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(33){z-index:369}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(34){z-index:368}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(35){z-index:367}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(36){z-index:366}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(37){z-index:365}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(38){z-index:364}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(39){z-index:363}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(40){z-index:362}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(41){z-index:361}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(42){z-index:360}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(43){z-index:359}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(44){z-index:358}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(45){z-index:357}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(46){z-index:356}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(47){z-index:355}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(48){z-index:354}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(49){z-index:353}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(50){z-index:352}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(51){z-index:351}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(52){z-index:350}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(53){z-index:349}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(54){z-index:348}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(55){z-index:347}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(56){z-index:346}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(57){z-index:345}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(58){z-index:344}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(59){z-index:343}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(60){z-index:342}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(61){z-index:341}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(62){z-index:340}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(63){z-index:339}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(64){z-index:338}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(65){z-index:337}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(66){z-index:336}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(67){z-index:335}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(68){z-index:334}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(69){z-index:333}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(70){z-index:332}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(71){z-index:331}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(72){z-index:330}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(73){z-index:329}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(74){z-index:328}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(75){z-index:327}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(76){z-index:326}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(77){z-index:325}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(78){z-index:324}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(79){z-index:323}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(80){z-index:322}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(81){z-index:321}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(82){z-index:320}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(83){z-index:319}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(84){z-index:318}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(85){z-index:317}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(86){z-index:316}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(87){z-index:315}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(88){z-index:314}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(89){z-index:313}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(90){z-index:312}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(91){z-index:311}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(92){z-index:310}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(93){z-index:309}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(94){z-index:308}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(95){z-index:307}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(96){z-index:306}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(97){z-index:305}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(98){z-index:304}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(99){z-index:303}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(100){z-index:302}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(101){z-index:301}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(102){z-index:300}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(103){z-index:299}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(104){z-index:298}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(105){z-index:297}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(106){z-index:296}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(107){z-index:295}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(108){z-index:294}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(109){z-index:293}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(110){z-index:292}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(111){z-index:291}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(112){z-index:290}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(113){z-index:289}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(114){z-index:288}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(115){z-index:287}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(116){z-index:286}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(117){z-index:285}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(118){z-index:284}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(119){z-index:283}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(120){z-index:282}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(121){z-index:281}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(122){z-index:280}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(123){z-index:279}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(124){z-index:278}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(125){z-index:277}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(126){z-index:276}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(127){z-index:275}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(128){z-index:274}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(129){z-index:273}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(130){z-index:272}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(131){z-index:271}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(132){z-index:270}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(133){z-index:269}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(134){z-index:268}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(135){z-index:267}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(136){z-index:266}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(137){z-index:265}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(138){z-index:264}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(139){z-index:263}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(140){z-index:262}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(141){z-index:261}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(142){z-index:260}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(143){z-index:259}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(144){z-index:258}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(145){z-index:257}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(146){z-index:256}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(147){z-index:255}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(148){z-index:254}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(149){z-index:253}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(150){z-index:252}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(151){z-index:251}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(152){z-index:250}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(153){z-index:249}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(154){z-index:248}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(155){z-index:247}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(156){z-index:246}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(157){z-index:245}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(158){z-index:244}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(159){z-index:243}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(160){z-index:242}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(161){z-index:241}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(162){z-index:240}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(163){z-index:239}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(164){z-index:238}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(165){z-index:237}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(166){z-index:236}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(167){z-index:235}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(168){z-index:234}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(169){z-index:233}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(170){z-index:232}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(171){z-index:231}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(172){z-index:230}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(173){z-index:229}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(174){z-index:228}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(175){z-index:227}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(176){z-index:226}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(177){z-index:225}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(178){z-index:224}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(179){z-index:223}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(180){z-index:222}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(181){z-index:221}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(182){z-index:220}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(183){z-index:219}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(184){z-index:218}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(185){z-index:217}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(186){z-index:216}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(187){z-index:215}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(188){z-index:214}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(189){z-index:213}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(190){z-index:212}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(191){z-index:211}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(192){z-index:210}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(193){z-index:209}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(194){z-index:208}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(195){z-index:207}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(196){z-index:206}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(197){z-index:205}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(198){z-index:204}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(199){z-index:203}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(200){z-index:202}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(201){z-index:201}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(202){z-index:200}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(203){z-index:199}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(204){z-index:198}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(205){z-index:197}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(206){z-index:196}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(207){z-index:195}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(208){z-index:194}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(209){z-index:193}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(210){z-index:192}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(211){z-index:191}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(212){z-index:190}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(213){z-index:189}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(214){z-index:188}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(215){z-index:187}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(216){z-index:186}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(217){z-index:185}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(218){z-index:184}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(219){z-index:183}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(220){z-index:182}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(221){z-index:181}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(222){z-index:180}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(223){z-index:179}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(224){z-index:178}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(225){z-index:177}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(226){z-index:176}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(227){z-index:175}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(228){z-index:174}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(229){z-index:173}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(230){z-index:172}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(231){z-index:171}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(232){z-index:170}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(233){z-index:169}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(234){z-index:168}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(235){z-index:167}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(236){z-index:166}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(237){z-index:165}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(238){z-index:164}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(239){z-index:163}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(240){z-index:162}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(241){z-index:161}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(242){z-index:160}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(243){z-index:159}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(244){z-index:158}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(245){z-index:157}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(246){z-index:156}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(247){z-index:155}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(248){z-index:154}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(249){z-index:153}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(250){z-index:152}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(251){z-index:151}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(252){z-index:150}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(253){z-index:149}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(254){z-index:148}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(255){z-index:147}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(256){z-index:146}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(257){z-index:145}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(258){z-index:144}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(259){z-index:143}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(260){z-index:142}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(261){z-index:141}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(262){z-index:140}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(263){z-index:139}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(264){z-index:138}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(265){z-index:137}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(266){z-index:136}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(267){z-index:135}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(268){z-index:134}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(269){z-index:133}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(270){z-index:132}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(271){z-index:131}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(272){z-index:130}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(273){z-index:129}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(274){z-index:128}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(275){z-index:127}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(276){z-index:126}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(277){z-index:125}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(278){z-index:124}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(279){z-index:123}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(280){z-index:122}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(281){z-index:121}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(282){z-index:120}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(283){z-index:119}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(284){z-index:118}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(285){z-index:117}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(286){z-index:116}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(287){z-index:115}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(288){z-index:114}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(289){z-index:113}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(290){z-index:112}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(291){z-index:111}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(292){z-index:110}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(293){z-index:109}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(294){z-index:108}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(295){z-index:107}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(296){z-index:106}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(297){z-index:105}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(298){z-index:104}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(299){z-index:103}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(300){z-index:102}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(301){z-index:101}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(302){z-index:100}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(303){z-index:99}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(304){z-index:98}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(305){z-index:97}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(306){z-index:96}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(307){z-index:95}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(308){z-index:94}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(309){z-index:93}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(310){z-index:92}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(311){z-index:91}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(312){z-index:90}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(313){z-index:89}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(314){z-index:88}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(315){z-index:87}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(316){z-index:86}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(317){z-index:85}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(318){z-index:84}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(319){z-index:83}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(320){z-index:82}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(321){z-index:81}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(322){z-index:80}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(323){z-index:79}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(324){z-index:78}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(325){z-index:77}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(326){z-index:76}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(327){z-index:75}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(328){z-index:74}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(329){z-index:73}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(330){z-index:72}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(331){z-index:71}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(332){z-index:70}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(333){z-index:69}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(334){z-index:68}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(335){z-index:67}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(336){z-index:66}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(337){z-index:65}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(338){z-index:64}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(339){z-index:63}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(340){z-index:62}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(341){z-index:61}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(342){z-index:60}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(343){z-index:59}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(344){z-index:58}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(345){z-index:57}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(346){z-index:56}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(347){z-index:55}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(348){z-index:54}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(349){z-index:53}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(350){z-index:52}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(351){z-index:51}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(352){z-index:50}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(353){z-index:49}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(354){z-index:48}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(355){z-index:47}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(356){z-index:46}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(357){z-index:45}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(358){z-index:44}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(359){z-index:43}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(360){z-index:42}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(361){z-index:41}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(362){z-index:40}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(363){z-index:39}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(364){z-index:38}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(365){z-index:37}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(366){z-index:36}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(367){z-index:35}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(368){z-index:34}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(369){z-index:33}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(370){z-index:32}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(371){z-index:31}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(372){z-index:30}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(373){z-index:29}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(374){z-index:28}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(375){z-index:27}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(376){z-index:26}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(377){z-index:25}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(378){z-index:24}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(379){z-index:23}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(380){z-index:22}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(381){z-index:21}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(382){z-index:20}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(383){z-index:19}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(384){z-index:18}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(385){z-index:17}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(386){z-index:16}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(387){z-index:15}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(388){z-index:14}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(389){z-index:13}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(390){z-index:12}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(391){z-index:11}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(392){z-index:10}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(393){z-index:9}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(394){z-index:8}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(395){z-index:7}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(396){z-index:6}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(397){z-index:5}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(398){z-index:4}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(399){z-index:3}
+body[data-cs=layers]:not([data-vw=grid]) .list>:nth-child(400){z-index:2}
+
+/* ---- polish ---- */
+body[data-cs=layers]:not([data-vw=grid]){--cr:54px;--ov:56px}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)){background:linear-gradient(160deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.07) 38%,rgba(255,255,255,0) 55%,rgba(0,0,0,.12) 100%),var(--lc);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),inset 0 -2px 6px rgba(0,0,0,.10),0 22px 24px -16px rgba(0,0,0,.6),0 4px 8px -4px rgba(0,0,0,.25)}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)).sl{box-shadow:inset 0 0 0 3px var(--li),0 22px 24px -16px rgba(0,0,0,.6)}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .m b,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .m b .tt,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .m b .th{font-size:1.02em;line-height:1.34}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .m small{margin-top:6px;font-size:.66em;text-transform:uppercase;letter-spacing:.16em;opacity:.7;font-style:normal}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .m small *{font-style:normal!important}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .ic{width:46px;height:46px;border-radius:50%!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--li) 22%,transparent)!important;
+ background:color-mix(in srgb,var(--li) 10%,transparent)!important}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .h{gap:16px;padding-left:24px}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .bd{margin-left:90px}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .bd p,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .sc p{line-height:1.6;opacity:.92}
+body[data-cs=layers]:not([data-vw=grid]) .list{padding-bottom:140px}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .h,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .bd{border:0!important;box-shadow:none!important;background:none!important}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .bd::before,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .bd::after,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .h::before,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .h::after,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .sc::before,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .sc::after{display:none!important}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .lb,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .lb *{color:var(--li)!important;opacity:.72}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .bd{margin:0!important;padding:2px 22px 38px 86px!important}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .lb,body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .m small .tg{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--li)!important}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .lb i{display:none}
+
+/* remove Emboss corner dot */
+body[data-cs=neumorph] .r:where(:not(.rp))::after,.csp[data-cs=neumorph] .rp::after{display:none!important}
+body[data-cs=neumorph] .r:where(:not(.rp)) .h,.csp[data-cs=neumorph] .rp .h{padding-right:calc(14*var(--u,1px))!important}
+
+/* title styles inside Layers */
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .m b .tt{font-weight:600}
+body[data-cs=layers][data-tst=plain] .list>.r .m b .tt,body[data-cs=layers][data-tst=plain] .list>.r .m b .tw{font-weight:400!important;letter-spacing:0!important}
+body[data-cs=layers][data-tst=smart] .list>.r .m b .th{font-weight:800!important;letter-spacing:-.01em!important}
+body[data-cs=layers][data-tst=smart] .list>.r .m b .tl{font-weight:500!important;opacity:.62}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r:where(:not(.rp)) .m b .kw{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--li) 32%,transparent) 60%)!important;color:var(--li)!important;-webkit-text-fill-color:currentColor!important;font-weight:800}
+
+/* No label field style */
+body[data-sm=none] .sc .lb,body[data-sm=none] .r .lb,.smp[data-sm=none] .plb{display:none!important}
+body[data-sm=none] .sc{border-left:0;padding-left:0}
+.smp[data-sm=none] .psc{border-left:0!important;padding-left:0!important}
+
+/* random icon button */
+#dlg .irw{display:flex;gap:8px;align-items:stretch}
+#dlg .irw .ir:first-child{flex:1;min-width:0}
+#dlg .irr{flex:none;width:56px;display:grid;place-items:center;padding:0;color:var(--ac)}
+#dlg .irr svg{width:22px;height:22px}
+#dlg .irr:active{transform:scale(.92)}
+
+/* time/meta inline at the end of the title */
+body:not([data-vw=grid]) .r:where(:not(.rp)) .m small.inl{display:inline!important;margin:0 0 0 .5em!important;white-space:normal;font-style:normal;vertical-align:baseline;text-transform:none;letter-spacing:.02em;font-size:.7em;font-weight:400;-webkit-text-fill-color:currentColor}
+body:not([data-vw=grid]) .r:where(:not(.rp)) .m small.inl>span{display:inline;margin-right:.5em;overflow:visible;white-space:normal}
+body:not([data-vw=grid]) .r:where(:not(.rp)) .m small.inl>span:last-child{margin-right:0}
+body:not([data-vw=grid]) .r:where(:not(.rp)) .m b .bt{display:block}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r .m small.inl{text-transform:uppercase;letter-spacing:.12em;font-size:.58em;opacity:.7}
+body[data-vw=grid] .m small.inl{display:none}
+
+body:not([data-vw=grid]) .r .m small.solo{display:flex;margin-top:3px}
+
+/* chat style: time lives only in the footer next to the read ticks */
+body[data-cs=chat] .r .m small.inl,body[data-cs=chat] .r .m small.solo{display:none!important}
+body[data-cs=chat]:not([data-vw=grid]) .r:where(:not(.rp)) .wb::after{-webkit-mask:none!important;mask:none!important;background:none!important;content:"✓✓"!important;width:auto!important;height:auto!important;font:700 calc(12*var(--u,1px))/1 system-ui,sans-serif;letter-spacing:-.32em;padding-right:.3em;color:var(--ch-tick)}
+body[data-cs=chat]:not([data-vw=grid]) .r.d:where(:not(.rp)) .wb::after{color:var(--ch-read)}
+
+/* time at the right margin of the title's last line */
+body:not([data-vw=grid]) .r:where(:not(.rp)) .m small.inl{float:right;margin:.42em 0 0 .7em!important;padding-left:0}
+body[data-cs=layers]:not([data-vw=grid]) .list>.r .m small.inl{margin-top:.5em!important}
 </style>
-</body></html>
+<script>
+(function(){var t=0;function fix(){t=0;document.querySelectorAll('#list .r .m').forEach(function(m){var b=m.querySelector('b'),sm=b&&b.querySelector('small.inl'),solo=m.querySelector(':scope>small.solo');if(!b||!sm)return;var cut=b.scrollHeight>b.clientHeight+2;if(cut&&!solo){var c=sm.cloneNode(true);c.className='solo';b.after(c)}else if(!cut&&solo){solo.remove()}})}
+function q(){if(!t)t=requestAnimationFrame(fix)}
+var l=document.getElementById('list');if(l){new MutationObserver(q).observe(l,{childList:true,subtree:true});addEventListener('resize',q);setTimeout(q,300);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(q)}})();
+</script></body></html>
